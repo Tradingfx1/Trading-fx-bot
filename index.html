@@ -56,6 +56,23 @@
 @media(max-width:760px){.signal-metrics{grid-template-columns:repeat(2,1fr)}.signal-grid{grid-template-columns:1fr}.signal-orbit{right:4%;top:30%;opacity:.10}}
 @media(max-width:420px){.signal-levels{gap:5px}.signal-level{padding:9px 6px}.signal-level strong{font-size:12px}.signal-card{padding:14px}.signal-metric{padding:12px}}
 
+
+/* COMBINED TRADING TERMINAL — FRONT-END DEMO */
+.terminal-hero{padding:24px;border:1px solid #285044;border-radius:18px;background:radial-gradient(circle at 90% 0%,#0e654433,transparent 35%),linear-gradient(130deg,#10263a,#091727);margin-bottom:16px}
+.terminal-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr);gap:15px;align-items:start}
+.terminal-panel{background:linear-gradient(145deg,#102238,#0a1727);border:1px solid #263e56;border-radius:15px;padding:16px;min-width:0}
+.terminal-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.terminal-toolbar select,.terminal-panel input{background:#081626;border:1px solid #29445e;color:#eaf2ff;border-radius:8px;padding:9px}
+.tf-group{display:flex;gap:5px;flex-wrap:wrap}.tf-group button{background:#0a1a2b;border:1px solid #29445e;color:#aebfd2;border-radius:7px;padding:7px 10px;font-size:11px}.tf-group button.active{background:#123b32;color:#65f2b5;border-color:#20c887}
+.chart-wrap{background:#071321;border:1px solid #1c334a;border-radius:11px;overflow:hidden}#candleChart{display:block;width:100%;height:340px}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;color:#9eb1c8;font-size:11px;margin:9px 2px}.chart-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--green)}.chart-legend .sell-key:before{background:var(--red)}.chart-legend .rsi-key:before{background:#b18cff}.chart-legend .macd-key:before{background:#e8b95b}
+.market-list{display:grid;gap:7px;margin-top:12px}.market-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px;border:1px solid #1e354d;background:#091827;border-radius:9px;color:#dce8f5;text-align:left;width:100%}.market-item.active{border-color:#20c887;background:#0b2b28}.market-item small{display:block;color:#8ea3bb;font-size:10px}.market-price{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.terminal-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.terminal-kpi{padding:12px;background:#091827;border:1px solid #1d344b;border-radius:10px;min-width:0}.terminal-kpi span{display:block;color:#91a4bc;font-size:10px}.terminal-kpi strong{display:block;font-size:17px;margin-top:4px}
+.bot-state{display:flex;align-items:center;gap:8px;color:#e8c66f;font-size:12px}.state-dot{width:8px;height:8px;border-radius:50%;background:#e8b95b;box-shadow:0 0 10px #e8b95b66}.risk-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.risk-fields label{display:grid;gap:5px;font-size:11px;color:#9eb1c8}
+.terminal-table-wrap{overflow:auto}.terminal-table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}.terminal-table th,.terminal-table td{text-align:left;padding:11px;border-bottom:1px solid #20374d}.terminal-table th{color:#9eb1c8;background:#0a1929}
+.terminal-log{background:#071523;border:1px solid #1e354d;border-radius:9px;padding:10px;color:#9eb1c8;font-size:11px;min-height:55px;margin-top:10px}.signal-mini{display:grid;gap:8px}.signal-mini-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#091827;border:1px solid #20374d;border-radius:9px;font-size:12px}.buy-text{color:#4ce5a8}.sell-text{color:#ff8290}
+@media(max-width:900px){.terminal-grid{grid-template-columns:1fr}.terminal-kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){#candleChart{height:280px}.terminal-panel{padding:12px}.terminal-hero{padding:18px}.terminal-kpi strong{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -63,7 +80,7 @@
  <div class="shell topin">
   <div class="brand"><div class="logo">F</div><div>FOREX FX CAPITAL<small>SMARTER MARKET ACCESS</small></div></div>
   <nav class="nav">
-   <button class="active" data-page="home">Home</button><button data-page="signals">Trading Signals</button><button data-page="pricing">Pricing</button><button data-page="dashboard">Dashboard</button><button data-page="how">How it works</button>
+   <button class="active" data-page="home">Home</button><button data-page="signals">Trading Signals</button><button data-page="terminal">Trading Terminal</button><button data-page="pricing">Pricing</button><button data-page="dashboard">Dashboard</button><button data-page="how">How it works</button>
   </nav>
   <button class="secondary" onclick="showPage('login')">Sign in</button>
  </div>
@@ -75,11 +92,11 @@
    <div class="eyebrow">Automated forex technology</div>
    <h1>Trade with a plan.<br><span>Stay in control.</span></h1>
    <p class="lead">A modern trading platform for market analysis, trading signals and broker-connected automation. Choose a subscription, connect an eligible broker account and manage your trading tools from one dashboard.</p>
-   <div class="actions"><button class="primary" onclick="showPage('pricing')">Explore subscriptions</button><button class="secondary" onclick="showPage('signals')">Explore signals</button><button class="secondary" onclick="showPage('how')">How it works</button></div>
+   <div class="actions"><button class="primary" onclick="showPage('pricing')">Explore subscriptions</button><button class="secondary" onclick="showPage('signals')">Explore signals</button><button class="secondary" onclick="showPage('terminal')">Open trading terminal</button><button class="secondary" onclick="showPage('how')">How it works</button></div>
    <p class="small" style="margin-top:17px">Trading involves risk. Results are not guaranteed. You remain in control of your broker account.</p>
   </div>
   <div class="hero-card">
-   <div class="row"><span class="eyebrow">Platform preview</span><span class="pill">DEMO INTERFACE</span></div>
+   <div class="row"><span class="eyebrow">Platform preview</span></div>
    <h3 style="margin-top:17px">Market overview</h3><div class="muted small">Illustrative market data — not live prices</div>
    <div class="stats"><div class="stat"><span>EUR/USD</span><b>1.0842</b><span class="up">+0.24%</span></div><div class="stat"><span>GBP/USD</span><b>1.2718</b><span class="up">+0.12%</span></div><div class="stat"><span>USD/JPY</span><b>149.62</b><span style="color:var(--red)">−0.08%</span></div></div>
    <svg class="chart" viewBox="0 0 500 130" preserveAspectRatio="none" aria-label="Illustrative market chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#20c887" stop-opacity=".28"/><stop offset="1" stop-color="#20c887" stop-opacity="0"/></linearGradient></defs><path d="M0 104 L25 93 48 98 72 74 94 82 120 66 145 76 170 52 195 61 220 42 245 54 270 31 295 43 320 26 345 39 370 20 395 34 420 14 445 24 470 8 500 17 L500 130 L0 130Z" fill="url(#area)"/><polyline points="0,104 25,93 48,98 72,74 94,82 120,66 145,76 170,52 195,61 220,42 245,54 270,31 295,43 320,26 345,39 370,20 395,34 420,14 445,24 470,8 500,17" fill="none" stroke="#20c887" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
@@ -102,7 +119,7 @@
   <div class="eyebrow">FOREX FX CAPITAL · MARKET INSIGHTS</div>
   <h1>Trade smarter.<br><span>See the setup.</span></h1>
   <p class="lead">Explore clearly presented forex trade ideas, with entry levels, take-profit targets and stop-loss levels in one place.</p>
-  <div class="actions"><button class="primary" onclick="document.getElementById('availableSignals').scrollIntoView({behavior:'smooth'})">Explore signals ↓</button><span class="pill">DEMO EXAMPLES · NOT LIVE</span></div>
+  <div class="actions"><button class="primary" onclick="document.getElementById('availableSignals').scrollIntoView({behavior:'smooth'})">Explore signals ↓</button></div>
  </div>
 
  <div class="signal-metrics" aria-label="Signal overview">
@@ -182,7 +199,47 @@
    </table>
   </div>
  </section>
- <div class="signal-disclaimer"><strong>Risk notice:</strong> These are fictional demonstration examples, not live trading signals or financial advice. Forex trading involves substantial risk. Always verify market prices and manage risk independently. Past results do not guarantee future outcomes.</div>
+ 
+</section>
+
+
+<section id="terminal" class="tabpage section">
+ <div class="terminal-hero"><div class="row" style="flex-wrap:wrap"><div><div class="eyebrow">FOREX FX CAPITAL · SIGNALS + AUTOMATION</div><h2 style="font-size:clamp(27px,4vw,39px);margin:7px 0">Trading Terminal</h2><p class="muted" style="margin:0">Analyse the market, review published setups and manage your bot controls in one workspace.</p></div><span class="pill">DEMO ENVIRONMENT</span></div></div>
+ <div class="notice">DEMO MODE: prices, candles, indicators, account figures and bot activity are simulated for interface testing. No live market feed is connected and no real broker orders can be placed.</div>
+ <div class="terminal-kpis"><div class="terminal-kpi"><span>DEMO BALANCE</span><strong>KSh 100,000</strong></div><div class="terminal-kpi"><span>EQUITY</span><strong>KSh 100,000</strong></div><div class="terminal-kpi"><span>OPEN POSITIONS</span><strong id="openCount">0</strong></div><div class="terminal-kpi"><span>DEMO P/L</span><strong class="up">KSh 0.00</strong></div></div>
+ <div class="terminal-grid">
+  <div class="terminal-panel"><div class="row"><div><div class="eyebrow">PRICE ACTION</div><h3 id="chartPairTitle" style="margin:3px 0">EUR/USD · 1m</h3></div><span class="pill" id="chartPrice">1.08420</span></div>
+   <div class="terminal-toolbar"><div class="tf-group" id="timeframes"><button class="active" data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="4h">4h</button></div><select id="chartStyle"><option value="candles">Candlesticks</option><option value="line">Line chart</option></select></div>
+   <div class="chart-wrap"><canvas id="candleChart" width="1000" height="520" aria-label="Illustrative candlestick chart"></canvas></div><div class="chart-legend"><span>BUY candle</span><span class="sell-key">SELL candle</span><span class="rsi-key">RSI</span><span class="macd-key">MACD</span></div><div class="small">RSI and MACD are illustrative indicator traces, not calculated from a live feed.</div>
+  </div>
+  <div class="terminal-panel"><div class="row"><h3 style="margin:0">Market watch</h3><span class="pill">Sample quotes</span></div><div class="market-list" id="marketList">
+   <button class="market-item active" data-pair="EUR/USD"><span>EUR/USD<small>Euro / US Dollar</small></span><span class="market-price">1.08420<small class="up">+0.24%</small></span></button>
+   <button class="market-item" data-pair="GBP/USD"><span>GBP/USD<small>British Pound / US Dollar</small></span><span class="market-price">1.27180<small class="up">+0.12%</small></span></button>
+   <button class="market-item" data-pair="USD/JPY"><span>USD/JPY<small>US Dollar / Japanese Yen</small></span><span class="market-price">149.620<small class="sell-text">−0.08%</small></span></button>
+   <button class="market-item" data-pair="AUD/USD"><span>AUD/USD<small>Australian Dollar / US Dollar</small></span><span class="market-price">0.66010<small class="sell-text">−0.05%</small></span></button>
+   <button class="market-item" data-pair="XAU/USD"><span>XAU/USD<small>Gold / US Dollar</small></span><span class="market-price">2,340.50<small class="up">+0.31%</small></span></button>
+  </div><div style="height:1px;background:#20374d;margin:16px 0"></div><div class="row"><h3 style="margin:0">Published demo signals</h3><button class="ghost" onclick="showPage('signals')">All signals ↗</button></div>
+   <div class="signal-mini" style="margin-top:10px">
+    <div class="signal-mini-row"><span><b>EUR/USD</b><br><small class="muted">Entry 1.08500 · TP 1.09000</small></span><span class="buy-text">BUY</span><button class="signal-detail" onclick="applyTerminalSignal('EUR/USD','BUY',1.085,1.09,1.082)">Load</button></div>
+    <div class="signal-mini-row"><span><b>GBP/USD</b><br><small class="muted">Entry 1.27000 · TP 1.26500</small></span><span class="sell-text">SELL</span><button class="signal-detail" onclick="applyTerminalSignal('GBP/USD','SELL',1.27,1.265,1.273)">Load</button></div>
+    <div class="signal-mini-row"><span><b>USD/JPY</b><br><small class="muted">Entry 149.500 · TP 150.000</small></span><span class="buy-text">BUY</span><button class="signal-detail" onclick="applyTerminalSignal('USD/JPY','BUY',149.5,150,149.2)">Load</button></div>
+   </div><p class="small">Sample setups only, not admin-published live signals.</p>
+  </div>
+ </div>
+ <div class="terminal-grid" style="margin-top:15px">
+  <div class="terminal-panel"><div class="row"><div><div class="eyebrow">TRADE MANAGEMENT</div><h3 style="margin:3px 0">Open positions</h3></div><span class="pill">Simulation only</span></div>
+   <div class="terminal-table-wrap"><table class="terminal-table"><thead><tr><th>Pair</th><th>Side</th><th>Entry</th><th>Stop loss</th><th>Take profit</th><th>Status</th></tr></thead><tbody><tr><td colspan="6" class="muted">No demo positions. The bot is not connected to a broker.</td></tr></tbody></table></div>
+   <div class="row" style="margin-top:18px"><h3 style="margin:0">Trade history</h3><span class="small">Demo session</span></div><div class="terminal-table-wrap"><table class="terminal-table"><thead><tr><th>Pair</th><th>Direction</th><th>Entry</th><th>Result</th><th>Type</th></tr></thead><tbody><tr><td colspan="5" class="muted">No demo trades recorded.</td></tr></tbody></table></div>
+  </div>
+  <div class="terminal-panel"><div class="row"><div><div class="eyebrow">AUTOMATED EXECUTION</div><h3 style="margin:3px 0">Bot control centre</h3></div><span class="pill">DEMO ONLY</span></div>
+   <div class="bot-state" style="margin:12px 0"><i class="state-dot" id="botDot"></i><b id="botStatus">Bot stopped</b></div><p class="small">Intended workflow: verified active subscription + broker authorization + your risk limits + bot enabled. This preview only changes demo status.</p>
+   <div class="risk-fields"><label>Risk per trade (%)<input id="riskPercent" type="number" min="0.1" max="2" step="0.1" value="1"></label><label>Maximum open trades<input id="maxTrades" type="number" min="1" max="10" value="3"></label><label>Maximum daily loss (%)<input id="dailyLoss" type="number" min="1" max="10" step="0.5" value="3"></label><label>Demo lot size<input id="lotSize" type="number" min="0.01" max="5" step="0.01" value="0.01"></label></div>
+   <div class="actions"><button class="primary" id="botToggle" onclick="toggleDemoBot()">Start demo bot</button><button class="secondary" onclick="stopDemoBot()">Emergency stop</button></div>
+   <div class="terminal-log" id="botLog" aria-live="polite">System ready. Demo mode only — no broker connection.</div>
+   <div class="notice" style="margin-top:12px">Live automation is not enabled. Never enter broker passwords or API secrets here. A secure server-side broker integration is required before real orders can be sent.</div>
+  </div>
+ </div>
+ <div class="terminal-panel" style="margin-top:15px"><div class="row"><div><div class="eyebrow">CURRENT SETUP</div><h3 style="margin:3px 0">Signal levels</h3></div><span class="pill" id="selectedSignalTag">No signal selected</span></div><div class="signal-levels" style="margin-bottom:0"><div class="signal-level"><span>ENTRY</span><strong id="levelEntry">—</strong></div><div class="signal-level"><span>TAKE PROFIT</span><strong class="tp" id="levelTP">—</strong></div><div class="signal-level"><span>STOP LOSS</span><strong class="sl" id="levelSL">—</strong></div></div></div>
 </section>
 
 <section id="pricing" class="tabpage section">
@@ -251,7 +308,34 @@ function showSignalInfo(pair,direction,entry,tp,sl){
  alert(pair+' · '+direction+'\nEntry: '+entry+'\nTake profit: '+tp+'\nStop loss: '+sl+'\n\nIllustrative demo setup only. Not a live signal.');
 }
 
-document.getElementById('year').textContent=new Date().getFullYear();
+
+/* Demo terminal chart. It does not connect to a market feed or broker. */
+const terminalPrices={'EUR/USD':1.08420,'GBP/USD':1.27180,'USD/JPY':149.620,'AUD/USD':0.66010,'XAU/USD':2340.50};
+let terminalPair='EUR/USD',terminalTf='1m',terminalSignal=null,demoBotRunning=false;
+function drawTerminalChart(){
+ const canvas=document.getElementById('candleChart');if(!canvas)return;const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#071321';ctx.fillRect(0,0,w,h);
+ const base=terminalPrices[terminalPair],scale=terminalPair==='XAU/USD'?1.4:terminalPair==='USD/JPY'?.035:.00022;let v=base,candles=[];
+ for(let i=0;i<65;i++){let o=v,d=(Math.sin(i*.71)*.42+Math.cos(i*.23)*.24+(Math.random()-.48)*.55)*scale,c=o+d;candles.push({o,c,hi:Math.max(o,c)+Math.random()*.65*scale,lo:Math.min(o,c)-Math.random()*.65*scale});v=c;}
+ const min=Math.min(...candles.map(x=>x.lo)),max=Math.max(...candles.map(x=>x.hi)),pad=(max-min)*.12||.001,lo=min-pad,hi=max+pad,Y=p=>42+(hi-p)/(hi-lo)*290,step=13.1;
+ ctx.strokeStyle='#1a3046';for(let i=0;i<6;i++){let y=42+i*58;ctx.beginPath();ctx.moveTo(50,y);ctx.lineTo(940,y);ctx.stroke();}
+ if(document.getElementById('chartStyle')?.value==='line'){ctx.beginPath();candles.forEach((c,i)=>i?ctx.lineTo(58+i*step,Y(c.c)):ctx.moveTo(58,Y(c.c)));ctx.strokeStyle='#20c887';ctx.lineWidth=3;ctx.stroke();}
+ else candles.forEach((c,i)=>{let x=58+i*step,color=c.c>=c.o?'#20c887':'#ff6877';ctx.strokeStyle=color;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,Y(c.hi));ctx.lineTo(x,Y(c.lo));ctx.stroke();ctx.fillRect(x-3.8,Y(Math.max(c.o,c.c)),7.6,Math.max(2,Math.abs(Y(c.o)-Y(c.c))));});
+ if(terminalSignal&&terminalSignal.pair===terminalPair){[['ENTRY',terminalSignal.entry,'#e8b95b'],['TP',terminalSignal.tp,'#20c887'],['SL',terminalSignal.sl,'#ff6877']].forEach(([label,val,color])=>{if(val>lo&&val<hi){let y=Y(val);ctx.setLineDash([8,6]);ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(50,y);ctx.lineTo(940,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=color;ctx.font='bold 13px Arial';ctx.fillText(label+' '+val,760,y-6);}});}
+ ctx.fillStyle='#8ea3bb';ctx.font='12px Arial';for(let i=0;i<6;i++)ctx.fillText((hi-(hi-lo)*i/5).toFixed(terminalPair==='XAU/USD'?2:terminalPair==='USD/JPY'?3:5),945,46+i*58);
+ ctx.fillText('RSI · illustrative',52,370);ctx.strokeStyle='#b18cff';ctx.beginPath();for(let i=0;i<65;i++){let x=58+i*step,y=395+Math.sin(i*.33)*13+Math.cos(i*.17)*7;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+ ctx.fillText('MACD · illustrative',52,445);ctx.strokeStyle='#e8b95b';ctx.beginPath();for(let i=0;i<65;i++){let x=58+i*step,y=478+Math.sin(i*.24)*13+Math.cos(i*.39)*6;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+ document.getElementById('chartPrice').textContent=candles[64].c.toFixed(terminalPair==='XAU/USD'?2:terminalPair==='USD/JPY'?3:5);document.getElementById('chartPairTitle').textContent=terminalPair+' · '+terminalTf;
+}
+function selectTerminalPair(pair){terminalPair=pair;document.querySelectorAll('.market-item').forEach(b=>b.classList.toggle('active',b.dataset.pair===pair));drawTerminalChart();}
+document.querySelectorAll('.market-item').forEach(b=>b.addEventListener('click',()=>selectTerminalPair(b.dataset.pair)));
+document.querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{terminalTf=b.dataset.tf;document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('active',x===b));drawTerminalChart();}));
+document.getElementById('chartStyle')?.addEventListener('change',drawTerminalChart);
+function applyTerminalSignal(pair,side,entry,tp,sl){terminalSignal={pair,side,entry,tp,sl};selectTerminalPair(pair);document.getElementById('selectedSignalTag').textContent=pair+' '+side;document.getElementById('levelEntry').textContent=entry;document.getElementById('levelTP').textContent=tp;document.getElementById('levelSL').textContent=sl;document.getElementById('botLog').textContent='Loaded demo '+side+' setup for '+pair+'. No order was sent.';drawTerminalChart();}
+function toggleDemoBot(){if(demoBotRunning){stopDemoBot();return;}let r=+document.getElementById('riskPercent').value,m=+document.getElementById('maxTrades').value,d=+document.getElementById('dailyLoss').value,l=+document.getElementById('lotSize').value;if(!(r>=.1&&r<=2&&m>=1&&m<=10&&d>=1&&d<=10&&l>=.01&&l<=5)){alert('Check the demo risk settings and enter values within the displayed limits.');return;}demoBotRunning=true;document.getElementById('botStatus').textContent='Demo bot running';document.getElementById('botDot').style.background='#20c887';document.getElementById('botToggle').textContent='Pause demo bot';document.getElementById('botLog').textContent='Demo bot enabled: '+r+'% risk, '+m+' max positions, '+l+' lot size. Simulation only — no broker orders are sent.';}
+function stopDemoBot(){demoBotRunning=false;let e=document.getElementById('botStatus');if(e)e.textContent='Bot stopped';e=document.getElementById('botDot');if(e)e.style.background='#e8b95b';e=document.getElementById('botToggle');if(e)e.textContent='Start demo bot';e=document.getElementById('botLog');if(e)e.textContent='Demo bot stopped. No real broker orders were placed.';}
+document.getElementById('year').textContent=new Date().getFullYear();drawTerminalChart();
+
 </script>
 </body>
 </html>
