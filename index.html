@@ -243,15 +243,44 @@
 </section>
 
 <section id="pricing" class="tabpage section">
- <div class="section-head"><div><div class="eyebrow">Membership</div><h2>Choose your access plan</h2><p>Subscription access is time-based and begins after payment verification.</p></div></div>
- <div class="grid">
-  <article class="card plan"><span class="tag">DAILY</span><div class="price">KSh 1,000</div><div class="period">24 hours of access</div><ul><li>Trading dashboard</li><li>Signals access</li><li>Eligible broker connection</li></ul><button class="primary" onclick="selectPlan('Daily','1,000','24 hours')">Choose daily</button></article>
-  <article class="card plan featured"><span class="tag">WEEKLY</span><div class="price">KSh 5,500</div><div class="period">7 days of access</div><ul><li>All daily features</li><li>Bot and signal modes</li><li>Trading activity history</li></ul><button class="primary" onclick="selectPlan('Weekly','5,500','7 days')">Choose weekly</button></article>
-  <article class="card plan"><span class="tag">MONTHLY</span><div class="price">KSh 15,000</div><div class="period">30 days of access</div><ul><li>All weekly features</li><li>Subscription dashboard</li><li>Priority account support</li></ul><button class="primary" onclick="selectPlan('Monthly','15,000','30 days')">Choose monthly</button></article>
-  <article class="card plan"><span class="tag">ANNUAL</span><div class="price">KSh 60,000</div><div class="period">365 days of access</div><ul><li>All monthly features</li><li>Long-term platform access</li><li>Account activity reports</li></ul><button class="primary" onclick="selectPlan('Annual','60,000','365 days')">Choose annual</button></article>
+ <div class="section-head"><div><div class="eyebrow">Premium membership</div><h2>Unlock signals + automated bot</h2><p>One payment gives access to the FOREX FX CAPITAL premium platform.</p></div></div>
+ <div class="card plan featured" style="max-width:650px;margin:0 auto;text-align:center;padding:clamp(22px,5vw,38px)">
+  <span class="tag">ALL-IN-ONE PREMIUM ACCESS</span><div class="price" style="font-size:clamp(42px,7vw,58px);color:var(--gold);margin-top:18px">$50.00</div><div class="period">One-time access payment</div>
+  <ul style="display:inline-block;text-align:left;min-height:0;margin:22px auto 25px"><li>Access to Trading Signals</li><li>Access to the Automated Trading Bot</li><li>Premium Trading Dashboard</li><li>Trading Terminal and market tools</li></ul>
+  <button class="primary" style="width:100%;max-width:360px" onclick="showPage('payment-method')">PAY $50 NOW</button><p class="small" style="margin:14px 0 0">Payment demonstration only. No real payment is processed.</p>
  </div>
- <div class="notice" style="margin-top:18px">Payments are not yet connected. The Paybill number and automatic M-Pesa confirmation will be added after the business payment details and Daraja API setup are ready. Do not send money to an unverified number.</div>
+ <div class="notice" style="margin-top:18px">Payments are not activated yet. Do not send money until official payment details and secure payment processing have been configured.</div>
 </section>
+
+<section id="payment-method" class="tabpage section"><div class="formbox card">
+ <button class="ghost" onclick="showPage('pricing')">← Back to pricing</button><div class="eyebrow" style="margin-top:18px">Payment options · Preview</div><h2>Choose your payment method</h2>
+ <div class="row" style="padding:15px 0;border-bottom:1px solid var(--line);margin-bottom:16px"><span class="muted">Premium access</span><strong style="font-size:24px;color:var(--gold)">$50.00 USD</strong></div>
+ <button class="secondary" style="width:100%;text-align:left;padding:17px;margin:7px 0" onclick="showPage('mpesa-details')">📱 &nbsp; <strong>Pay with M-Pesa</strong><br><span class="small">View M-Pesa payment instructions</span></button>
+ <button class="secondary" style="width:100%;text-align:left;padding:17px;margin:7px 0" onclick="showPage('card-checkout')">💳 &nbsp; <strong>Credit / Debit Card</strong><br><span class="small">View card checkout preview</span></button>
+ <div class="notice" style="margin-top:15px">Both payment methods are currently in preview mode. No money will be collected.</div>
+</div></section>
+
+<section id="mpesa-details" class="tabpage section"><div class="formbox card">
+ <button class="ghost" onclick="showPage('payment-method')">← Back to payment methods</button><div class="eyebrow" style="margin-top:18px">Mobile money</div><h2>Pay with M-Pesa</h2>
+ <div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><span class="muted">Amount</span><strong style="font-size:24px;color:var(--gold)">$50.00 USD</strong></div>
+ <div class="notice" style="margin:18px 0">M-Pesa payments are not enabled yet. Official business payment details will appear here after they have been confirmed.</div>
+ <div class="field"><label>Payment method</label><input value="M-Pesa Paybill / Buy Goods" readonly></div><div class="field"><label>Business number</label><input value="Not configured yet" readonly></div><div class="field"><label>Account / reference</label><input value="FOREX FX CAPITAL" readonly></div>
+ <p class="small">Do not send money to any number shown outside this official website. No payment confirmation or access activation is available in this preview.</p>
+</div></section>
+
+<section id="card-checkout" class="tabpage section"><div class="formbox card">
+ <button class="ghost" onclick="showPage('payment-method')">← Back to payment methods</button><div class="eyebrow" style="margin-top:18px">Card checkout · Demo</div>
+ <div class="row" style="margin:7px 0 16px"><h2 style="margin:0">Credit / Debit Card</h2><strong style="color:var(--gold);font-size:22px">$50.00</strong></div>
+ <div class="row" style="justify-content:flex-start;gap:8px;margin-bottom:15px"><span class="pill">VISA</span><span class="pill">MASTERCARD</span></div>
+ <div class="notice" style="margin-bottom:16px">Demonstration form only. Do not enter real card details. These sample fields are not connected to a payment provider and must not be used for an actual transaction.</div>
+ <form id="demoCardForm" onsubmit="return showCardDemoMessage(event)" autocomplete="off">
+  <div class="field"><label for="demoCardName">Cardholder name (sample)</label><input id="demoCardName" type="text" placeholder="e.g. Alex Morgan"></div>
+  <div class="field"><label for="demoCardNumber">Card number (sample only)</label><input id="demoCardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000"></div>
+  <div class="risk-fields"><div class="field"><label for="demoCardExpiry">Expiry date (sample)</label><input id="demoCardExpiry" type="text" maxlength="5" placeholder="MM/YY"></div><div class="field"><label for="demoCardCvv">Security code (sample)</label><input id="demoCardCvv" type="text" inputmode="numeric" maxlength="4" placeholder="CVV"></div></div>
+  <button class="primary" type="submit" style="width:100%;margin-top:12px">PAY $50.00</button>
+ </form>
+ <div id="cardDemoMessage" class="notice hidden" role="status" style="margin-top:15px">Card payments are not activated yet. No payment has been made.</div><p class="small" style="text-align:center;margin-top:14px">Demo only · No card details are sent, stored or charged.</p>
+</div></section>
 
 <section id="dashboard" class="tabpage section">
  <div class="section-head"><div><div class="eyebrow">Customer area</div><h2>Your trading dashboard</h2><p>Preview of the account area. Sign-in and live account data will be connected to the secure backend.</p></div><span class="pill">PREVIEW MODE</span></div>
@@ -269,8 +298,8 @@
  <div class="section-head"><div><div class="eyebrow">Getting started</div><h2>How the platform works</h2><p>A clear path from registration to trading tools.</p></div></div>
  <div class="feature-list">
   <div class="feature"><div class="ico">01</div><h3>Create an account</h3><p>Register and verify your email before accessing customer features.</p></div>
-  <div class="feature"><div class="ico">02</div><h3>Choose a plan</h3><p>Select daily, weekly, monthly or annual access.</p></div>
-  <div class="feature"><div class="ico">03</div><h3>Pay securely</h3><p>Pay using the official business Paybill. Access activates only after verified payment.</p></div>
+  <div class="feature"><div class="ico">02</div><h3>Choose a plan</h3><p>Choose the one-time $50 Premium Access package.</p></div>
+  <div class="feature"><div class="ico">03</div><h3>Pay securely</h3><p>Choose M-Pesa or credit/debit card. Payments will activate only after secure verification is connected.</p></div>
   <div class="feature"><div class="ico">04</div><h3>Connect your broker</h3><p>Authorize a supported broker account using a secure integration.</p></div>
   <div class="feature"><div class="ico">05</div><h3>Choose your tools</h3><p>Use trading signals or opt into automated trading if supported.</p></div>
   <div class="feature"><div class="ico">06</div><h3>Monitor activity</h3><p>Review open positions, completed trades, subscription status and risk controls.</p></div>
@@ -292,7 +321,8 @@
 <script>
 function showPage(id){document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function selectPlan(name,price,duration){alert(name+' plan selected: KSh '+price+' for '+duration+'. Payment activation will be available after official M-Pesa Paybill integration.');}
+function selectPlan(){showPage('payment-method');}
+function showCardDemoMessage(event){event.preventDefault();const message=document.getElementById('cardDemoMessage');if(message)message.classList.remove('hidden');return false;}
 
 function filterSignals(direction,button){
  document.querySelectorAll('[data-signal-filter]').forEach(b=>b.classList.toggle('active',b===button));
