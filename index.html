@@ -73,6 +73,18 @@
 .terminal-log{background:#071523;border:1px solid #1e354d;border-radius:9px;padding:10px;color:#9eb1c8;font-size:11px;min-height:55px;margin-top:10px}.signal-mini{display:grid;gap:8px}.signal-mini-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:#091827;border:1px solid #20374d;border-radius:9px;font-size:12px}.buy-text{color:#4ce5a8}.sell-text{color:#ff8290}
 @media(max-width:900px){.terminal-grid{grid-template-columns:1fr}.terminal-kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){#candleChart{height:280px}.terminal-panel{padding:12px}.terminal-hero{padding:18px}.terminal-kpi strong{font-size:15px}}
 
+
+/* PAYMENT CHOICE + QUIZ */
+.payment-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.payment-choice-grid button{width:100%;min-height:82px;text-align:left;padding:16px}
+.quiz-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.quiz-form-grid .field{min-width:0}
+.quiz-question{background:#091827;border:1px solid #203a53;border-radius:13px;padding:16px;margin:14px 0}
+.quiz-question h3{font-size:15px;margin:0 0 12px}
+.quiz-option{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;margin:7px 0;border:1px solid #29415b;border-radius:9px;color:#dce8f5;cursor:pointer}
+.quiz-option input{margin-top:4px;accent-color:var(--green)}
+.quiz-result{border:1px solid #276b53;background:#0b2a25;color:#c8f8e3;border-radius:12px;padding:14px;margin-top:15px}
+@media(max-width:520px){.payment-choice-grid{grid-template-columns:1fr 1fr;gap:8px}.payment-choice-grid button{padding:12px;font-size:13px}.quiz-form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -255,9 +267,11 @@
 <section id="payment-method" class="tabpage section"><div class="formbox card">
  <button class="ghost" onclick="showPage('pricing')">← Back to pricing</button><div class="eyebrow" style="margin-top:18px">Payment options · Preview</div><h2>Choose your payment method</h2>
  <div class="row" style="padding:15px 0;border-bottom:1px solid var(--line);margin-bottom:16px"><span class="muted">Premium access</span><strong style="font-size:24px;color:var(--gold)">$50.00 USD</strong></div>
- <button class="secondary" style="width:100%;text-align:left;padding:17px;margin:7px 0" onclick="showPage('mpesa-details')">📱 &nbsp; <strong>Pay with M-Pesa</strong><br><span class="small">View M-Pesa payment instructions</span></button>
- <button class="secondary" style="width:100%;text-align:left;padding:17px;margin:7px 0" onclick="showPage('card-checkout')">💳 &nbsp; <strong>Credit / Debit Card</strong><br><span class="small">View card checkout preview</span></button>
- <div class="notice" style="margin-top:15px">Both payment methods are currently in preview mode. No money will be collected.</div>
+ <div class="payment-choice-grid">
+  <button class="secondary" onclick="showPage('mpesa-details')">📱 &nbsp; <strong>Pay with M-Pesa</strong><br><span class="small">View M-Pesa payment instructions</span></button>
+  <button class="secondary" onclick="showPage('quiz-registration')">📝 &nbsp; <strong>Take the Quiz</strong><br><span class="small">Register and complete the Forex quiz</span></button>
+ </div>
+ <div class="notice" style="margin-top:15px">M-Pesa details and quiz email delivery are being configured. No payment is collected on this preview.</div>
 </div></section>
 
 <section id="mpesa-details" class="tabpage section"><div class="formbox card">
@@ -268,18 +282,36 @@
 
 </div></section>
 
-<section id="card-checkout" class="tabpage section"><div class="formbox card">
- <button class="ghost" onclick="showPage('payment-method')">← Back to payment methods</button><div class="eyebrow" style="margin-top:18px">Card checkout · Demo</div>
- <div class="row" style="margin:7px 0 16px"><h2 style="margin:0">Credit / Debit Card</h2><strong style="color:var(--gold);font-size:22px">$50.00</strong></div>
- <div class="row" style="justify-content:flex-start;gap:8px;margin-bottom:15px"><span class="pill">VISA</span><span class="pill">MASTERCARD</span></div>
-<form id="CardForm" onsubmit="return showCardDemoMessage(event)" autocomplete="off">
-  <div class="field"><label for="demoCardName">Cardholder name (sample)</label><input id="demoCardName" type="text" placeholder="e.g. Alex Morgan"></div>
-  <div class="field"><label for="demoCardNumber">Card number (sample only)</label><input id="demoCardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000"></div>
-  <div class="risk-fields"><div class="field"><label for="demoCardExpiry">Expiry date (sample)</label><input id="demoCardExpiry" type="text" maxlength="5" placeholder="MM/YY"></div><div class="field"><label for="demoCardCvv">Security code (sample)</label><input id="demoCardCvv" type="text" inputmode="numeric" maxlength="4" placeholder="CVV"></div></div>
-  <button class="primary" type="submit" style="width:100%;margin-top:12px">PAY $50.00</button>
- </form>
- <div id="cardDemoMessage" class="notice hidden" role="status" style="margin-top:15px">Card payments are not activated yet. No payment has been made.</div><p class="small" style="text-align:center;margin-top:14px">Demo only · No card details are sent, stored or charged.</p>
-</div></section>
+<section id="quiz-registration" class="tabpage section">
+ <div class="formbox card" style="max-width:650px">
+  <button class="ghost" onclick="showPage('payment-method')">← Back to payment options</button>
+  <div class="eyebrow" style="margin-top:18px">Forex knowledge check</div><h2>Before you take the quiz</h2>
+  <p class="muted">Enter your details below to continue to the FOREX FX CAPITAL knowledge quiz.</p>
+  <form id="registrationForm" onsubmit="submitRegistration(event)" autocomplete="on">
+   <div class="field"><label for="regFullName">Full name</label><input id="regFullName" name="full_name" type="text" placeholder="Enter your full name" required></div>
+   <div class="field"><label for="regPhone">Phone number</label><input id="regPhone" name="phone_number" type="tel" placeholder="e.g. 07XXXXXXXX" required></div>
+   <div class="quiz-form-grid">
+    <div class="field"><label for="regBirthday">Birthday date</label><input id="regBirthday" name="birthday_date" type="date" required></div>
+    <div class="field"><label for="regLocation">Location</label><input id="regLocation" name="location" type="text" placeholder="Enter your town or location" required></div>
+   </div>
+   <button class="primary" type="submit" style="width:100%;margin-top:10px">SUBMIT & CONTINUE TO QUIZ</button>
+  </form>
+  <div id="registrationMessage" class="notice hidden" role="status" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<section id="forex-quiz" class="tabpage section">
+ <div class="formbox card" style="max-width:760px">
+  <button class="ghost" onclick="showPage('quiz-registration')">← Back to registration</button>
+  <div class="eyebrow" style="margin-top:18px">FOREX FX CAPITAL · KNOWLEDGE CHECK</div>
+  <h2>Forex Basics Quiz</h2><p class="muted">Answer all five questions, then submit to see your score.</p>
+  <form id="forexQuizForm" onsubmit="submitForexQuiz(event)">
+   <div id="quizQuestions"></div>
+   <button class="primary" type="submit" style="width:100%;margin-top:12px">SUBMIT QUIZ</button>
+  </form>
+  <div id="quizResult" class="quiz-result hidden" role="status"></div>
+ </div>
+</section>
 
 <section id="dashboard" class="tabpage section">
  <div class="section-head"><div><div class="eyebrow">Customer area</div><h2>Your trading dashboard</h2><p>Preview of the account area. Sign-in and live account data will be connected to the secure backend.</p></div><span class="pill">PREVIEW MODE</span></div>
@@ -298,7 +330,7 @@
  <div class="feature-list">
   <div class="feature"><div class="ico">01</div><h3>Create an account</h3><p>Register and verify your email before accessing customer features.</p></div>
   <div class="feature"><div class="ico">02</div><h3>Choose a plan</h3><p>Choose the one-time $50 Premium Access package.</p></div>
-  <div class="feature"><div class="ico">03</div><h3>Pay securely</h3><p>Choose M-Pesa or credit/debit card. Payments will activate only after secure verification is connected.</p></div>
+  <div class="feature"><div class="ico">03</div><h3>Pay securely</h3><p>Choose M-Pesa to view payment instructions, or take the Forex knowledge quiz.</p></div>
   <div class="feature"><div class="ico">04</div><h3>Connect your broker</h3><p>Authorize a supported broker account using a secure integration.</p></div>
   <div class="feature"><div class="ico">05</div><h3>Choose your tools</h3><p>Use trading signals or opt into automated trading if supported.</p></div>
   <div class="feature"><div class="ico">06</div><h3>Monitor activity</h3><p>Review open positions, completed trades, subscription status and risk controls.</p></div>
@@ -317,7 +349,50 @@
 </section>
 </main>
 <footer class="footer"><div class="shell footerin"><div><strong>FOREX FX CAPITAL</strong><br>Automated forex technology</div><div>© <span id="year"></span> FOREX FX CAPITAL. All rights reserved.</div><div>Trading involves risk. No profit is guaranteed.</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
+// EmailJS settings: quiz template is already configured. Add the separate registration template ID when it is created.
+const EMAILJS_PUBLIC_KEY = "aM8dXSQyQRC_5aozE";
+const EMAILJS_SERVICE_ID = "service_bujo5jj";
+const EMAILJS_QUIZ_TEMPLATE_ID = "template_qwj1x8h";
+const EMAILJS_REGISTRATION_TEMPLATE_ID = "YOUR_REGISTRATION_TEMPLATE_ID";
+if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+const forexQuiz = [
+ {q:"What does Forex trading involve?",a:["Buying and selling currencies.","Buying and selling company shares.","Trading only in gold.","Exchanging cryptocurrency only."],correct:0,why:"Forex is the foreign exchange market, where currencies are traded in pairs."},
+ {q:"What does EUR/USD represent?",a:["The euro compared with the US dollar.","The US dollar compared with the Japanese yen.","The British pound compared with the euro.","Gold compared with the US dollar."],correct:0,why:"EUR is the base currency and USD is the quote currency in this pair."},
+ {q:"What is a pip in Forex?",a:["A standard unit of price movement.","A broker's registration fee.","The money deposited into an account.","A type of trading account."],correct:0,why:"A pip is a commonly used unit for measuring movement in an exchange rate."},
+ {q:"What is a stop-loss order used for?",a:["To help limit potential losses.","To guarantee a profit.","To increase leverage.","To deposit money."],correct:0,why:"A stop-loss is designed to close a trade at a chosen level to help limit losses; it cannot guarantee the exact execution price."},
+ {q:"What does leverage allow a trader to do?",a:["Control a larger position relative to their own capital.","Guarantee that a trade wins.","Remove all trading risk.","Avoid using a broker."],correct:0,why:"Leverage increases market exposure relative to the trader's own funds, and it can magnify losses as well as gains."}
+];
+function renderForexQuiz(){
+ const host=document.getElementById('quizQuestions');if(!host)return;
+ host.innerHTML=forexQuiz.map((item,i)=>`<fieldset class="quiz-question"><h3>${i+1}. ${item.q}</h3>${item.a.map((answer,j)=>`<label class="quiz-option"><input type="radio" name="q${i}" value="${j}" required><span>${String.fromCharCode(65+j)}. ${answer}</span></label>`).join('')}</fieldset>`).join('');
+}
+function registrationDetails(){return {full_name:document.getElementById('regFullName').value.trim(),phone_number:document.getElementById('regPhone').value.trim(),birthday_date:document.getElementById('regBirthday').value,location:document.getElementById('regLocation').value.trim()};}
+async function submitRegistration(event){
+ event.preventDefault();const details=registrationDetails();const msg=document.getElementById('registrationMessage');
+ if(!window.emailjs){msg.textContent='Email service could not load. Please refresh and try again.';msg.classList.remove('hidden');return;}
+ if(EMAILJS_REGISTRATION_TEMPLATE_ID==='YOUR_REGISTRATION_TEMPLATE_ID'){
+  msg.textContent='Your form is ready, but registration email is not connected yet. A separate EmailJS registration template must be created before these details can be emailed to Gmail.';msg.classList.remove('hidden');return;
+ }
+ const button=event.submitter; if(button){button.disabled=true;button.textContent='SENDING...';}
+ try{await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_REGISTRATION_TEMPLATE_ID,{full_name:details.full_name,phone_number:details.phone_number,birthday_date:details.birthday_date,location:details.location});window.forexRegistration=details;showPage('forex-quiz');}
+ catch(error){msg.textContent='We could not send your registration details. Please check your connection and try again.';msg.classList.remove('hidden');}
+ finally{if(button){button.disabled=false;button.textContent='SUBMIT & CONTINUE TO QUIZ';}}
+}
+async function submitForexQuiz(event){
+ event.preventDefault();const form=document.getElementById('forexQuizForm');const data=new FormData(form);let score=0;const lines=[];
+ forexQuiz.forEach((item,i)=>{const picked=Number(data.get('q'+i));const ok=picked===item.correct;if(ok)score++;lines.push(`${i+1}. ${item.q}\nAnswer: ${item.a[picked]}\n${ok?'Correct.':'Incorrect.'} ${item.why}`);});
+ const name=window.forexRegistration?.full_name||document.getElementById('regFullName')?.value.trim()||'Quiz participant';
+ const result=document.getElementById('quizResult');result.innerHTML=`<strong>Your score: ${score} / ${forexQuiz.length}</strong><p>${score===5?'Excellent work!':score>=3?'Good effort! Review the explanations below.':'Keep learning. Review the explanations below and try again.'}</p>${lines.map((line)=>`<p>${line.replaceAll('\n','<br>')}</p>`).join('')}`;result.classList.remove('hidden');
+ const button=event.submitter;if(button){button.disabled=true;button.textContent='SENDING RESULTS...';}
+ try{await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_QUIZ_TEMPLATE_ID,{participant_name:name,time:new Date().toLocaleString(),quiz_answers:`Score: ${score}/${forexQuiz.length}\n\n${lines.join('\n\n')}`});result.insertAdjacentHTML('beforeend','<p><strong>Your quiz answers have been sent.</strong></p>');}
+ catch(error){result.insertAdjacentHTML('beforeend','<p>Quiz score is shown above, but the email could not be sent. Please try again later.</p>');}
+ finally{if(button){button.disabled=false;button.textContent='SUBMIT QUIZ';}}
+}
+renderForexQuiz();
+
 function showPage(id){document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function selectPlan(){showPage('payment-method');}
