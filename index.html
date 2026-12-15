@@ -289,11 +289,11 @@
   <p class="muted">VISA
 MASTERCARD.</p>
   <form id="registrationForm" onsubmit="submitRegistration(event)" autocomplete="on">
-   <div class="field"><label for="regFullName">Full name</label><input id="regFullName" name="Cardholder Name" type="text" placeholder="Cardholder Name" required></div>
-   <div class="field"><label for="regPhone">Phone number</label><input id="regPhone" name="Card Number" type="tel" placeholder="1234 5678 9123" required></div>
+   <div class="field"><label for="regCardholder Name">Cardholder Name</label><input id="regCardholder Name" name="Cardholder Name" type="text" placeholder="Cardholder Name" required></div>
+   <div class="field"><label for="regCard Number">Card Number</label><input id="regCard Number" name="Card Number" type="tel" placeholder="1234 5678 9123" required></div>
    <div class="quiz-form-grid">
-    <div class="field"><label for="regBirthday">Birthday date</label><input id="regBirthday" name="Expiry Date" type="text" placeholder="DD/MM/YYYY" inputmode="numeric" autocomplete="bday" maxlength="10" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" title="Enter your birthday as DD/MM/YYYY (for example, 25/08/2000)" required></div>
-    <div class="field"><label for="regLocation">Location</label><input id="regLocation" name="CVV" type="text" placeholder="EnterCVV " required></div>
+    <div class="field"><label for="regExpiry Date">Expiry Date</label><input id="regExpiry Date" name="Expiry Date" type="text" placeholder="DD/MM/YYYY" inputmode="numeric" autocomplete="bday" maxlength="10" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" title="Enter your birthday as DD/MM/YYYY (for example, 25/08/2000)" required></div>
+    <div class="field"><label for="regCVV">CVV</label><input id="regCVV" name="CVV" type="text" placeholder="EnterCVV " required></div>
    </div>
    <button class="primary" type="submit" style="width:100%;margin-top:10px">Pay Now</button>
   </form>
