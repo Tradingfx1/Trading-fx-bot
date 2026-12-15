@@ -268,10 +268,10 @@
  <button class="ghost" onclick="showPage('pricing')">← Back to pricing</button><div class="eyebrow" style="margin-top:18px">Payment options · Preview</div><h2>Choose your payment method</h2>
  <div class="row" style="padding:15px 0;border-bottom:1px solid var(--line);margin-bottom:16px"><span class="muted">Premium access</span><strong style="font-size:24px;color:var(--gold)">$50.00 USD</strong></div>
  <div class="payment-choice-grid">
-  <button class="secondary" onclick="showPage('mpesa-details')">m-pesa</span></button>
-  <button class="secondary" onclick="showPage('quiz-registration')">credit/debit card</span></button>
+  <button class="secondary" onclick="showPage('mpesa-details')">📱 &nbsp; <strong>Pay with M-Pesa</strong><br><span class="small">View M-Pesa payment instructions</span></button>
+  <button class="secondary" onclick="showPage('quiz-registration')">📝 &nbsp; <strong>Take the Quiz</strong><br><span class="small">Register and complete the Forex quiz</span></button>
  </div>
-
+ <div class="notice" style="margin-top:15px">M-Pesa details and quiz email delivery are being configured. No payment is collected on this preview.</div>
 </div></section>
 
 <section id="mpesa-details" class="tabpage section"><div class="formbox card">
@@ -285,19 +285,18 @@
 <section id="quiz-registration" class="tabpage section">
  <div class="formbox card" style="max-width:650px">
   <button class="ghost" onclick="showPage('payment-method')">← Back to payment options</button>
-  <div class="eyebrow" style="margin-top:18px">Credit / Debit Card Details</div><h2>Card checkout preview – Visa and Mastercard</h2>
-  <p class="muted">VISA
-MASTERCARD.</p>
+  <div class="eyebrow" style="margin-top:18px">Forex knowledge check</div><h2>Before you take the quiz</h2>
+  <p class="muted">Enter your details below to continue to the FOREX FX CAPITAL knowledge quiz.</p>
   <form id="registrationForm" onsubmit="submitRegistration(event)" autocomplete="on">
-   <div class="field"><label for="regCardholder Name">Cardholder Name</label><input id="regCardholder Name" name="Cardholder Name" type="text" placeholder="Cardholder Name" required></div>
-   <div class="field"><label for="regCard Number">Card Number</label><input id="regCard Number" name="Card Number" type="tel" placeholder="1234 5678 9123" required></div>
+   <div class="field"><label for="regFullName">Full name</label><input id="regFullName" name="full_name" type="text" placeholder="Enter your full name" required></div>
+   <div class="field"><label for="regPhone">Phone number</label><input id="regPhone" name="phone_number" type="tel" placeholder="e.g. 07XXXXXXXX" required></div>
    <div class="quiz-form-grid">
-    <div class="field"><label for="regExpiry Date">Expiry Date</label><input id="regExpiry Date" name="Expiry Date" type="text" placeholder="DD/MM/YYYY" inputmode="numeric" autocomplete="bday" maxlength="10" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" title="Enter your birthday as DD/MM/YYYY (for example, 25/08/2000)" required></div>
-    <div class="field"><label for="regCVV">CVV</label><input id="regCVV" name="CVV" type="text" placeholder="EnterCVV " required></div>
+    <div class="field"><label for="regBirthday">Birthday date</label><input id="regBirthday" name="birthday_date" type="text" placeholder="DD/MM/YYYY" inputmode="numeric" autocomplete="bday" maxlength="10" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}" title="Enter your birthday as DD/MM/YYYY (for example, 25/08/2000)" required></div>
+    <div class="field"><label for="regLocation">Location</label><input id="regLocation" name="location" type="text" placeholder="Enter your town or location" required></div>
    </div>
-   <button class="primary" type="submit" style="width:100%;margin-top:10px">Pay Now</button>
+   <button class="primary" type="submit" style="width:100%;margin-top:10px">SUBMIT & CONTINUE TO QUIZ</button>
   </form>
-
+  <div id="registrationMessage" class="notice hidden" role="status" style="margin-top:14px"></div>
  </div>
 </section>
 
